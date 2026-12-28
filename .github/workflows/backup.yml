@@ -1,0 +1,25 @@
+name: Scheduled Site Backup
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # Runs daily at 00:00 UTC (5:30 AM IST)
+  workflow_dispatch:     # Allows manual test runs anytime
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create timestamped ZIP backup
+        run: |
+          TIMESTAMP=$(date -u +"%Y-%m-%d_%H-%M-UTC")
+          zip -r "site-backup-${TIMESTAMP}.zip" . -x ".git/*" "*.zip"
+
+      - name: Upload backup artifact (30-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-backup-${{ github.run_number }}
+          path: site-backup-*.zip
+          retention-days: 30
