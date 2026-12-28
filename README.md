@@ -45,4 +45,4 @@ This project implements a zero-cost production automation pipeline for a static 
 - **Alerting:** If the site returns a non-200 status code or times out, UptimeRobot sends an immediate email notification to the configured alert contact, followed by a recovery email once the site is back online.
 
 ### Uptime Alert Proof
-![UptimeRobot Alert Email](uptime-alert.png)
+![UptimeRobot Alert Email](uptime-alert.png.jpeg)
